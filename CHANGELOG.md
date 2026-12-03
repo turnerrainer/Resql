@@ -11,11 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Optional OTLP trace export.** Minor-version bump — additive
 feature, opt-in, no behaviour or wire-shape change when
 `OTEL_EXPORTER_OTLP_ENDPOINT` is unset. Existing deployments can
-upgrade at convenience. See [`book/src/logging.md` → Trace export
-(OTLP)](./book/src/logging.md) for the full operator contract and
-[DIV-024](./DIVERGENCES.md) for the one Java-observable surface
-change (the response `traceparent` now carries Resql's own span id
-when export is on; was identical to the inbound value before).
+upgrade at convenience. See [Trace export
+(OTLP)](https://github.com/turnerrainer/Resql/blob/main/book/src/logging.md)
+in the book for the full operator contract and
+[DIV-024](https://github.com/turnerrainer/Resql/blob/main/DIVERGENCES.md)
+for the one Java-observable surface change (the response
+`traceparent` now carries Resql's own span id when export is on;
+was identical to the inbound value before).
 
 ### Added
 
