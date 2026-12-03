@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0-alpha] - 2026-12-03
+
+**Optional OTLP trace export.** Minor-version bump — additive
+feature, opt-in, no behaviour or wire-shape change when
+`OTEL_EXPORTER_OTLP_ENDPOINT` is unset. Existing deployments can
+upgrade at convenience. See [Trace export
+(OTLP)](https://github.com/turnerrainer/Resql/blob/main/book/src/logging.md)
+in the book for the full operator contract and
+[DIV-024](https://github.com/turnerrainer/Resql/blob/main/DIVERGENCES.md)
+for the one Java-observable surface change (the response
+`traceparent` now carries Resql's own span id when export is on;
+was identical to the inbound value before).
+
 ### Added
 
 - **Optional OTLP trace export.** Off unless
@@ -796,7 +809,8 @@ Spring Boot service. Interface-compatible with the original for the SQL-file-to-
 - Container image signed with cosign keyless via GHA OIDC.
 - Trivy HIGH/CRITICAL scan gates image signing.
 
-[Unreleased]: https://github.com/turnerrainer/Resql/compare/v0.5.1-alpha...HEAD
+[Unreleased]: https://github.com/turnerrainer/Resql/compare/v0.6.0-alpha...HEAD
+[0.6.0-alpha]: https://github.com/turnerrainer/Resql/releases/tag/v0.6.0-alpha
 [0.5.1-alpha]: https://github.com/turnerrainer/Resql/releases/tag/v0.5.1-alpha
 [0.5.0-alpha]: https://github.com/turnerrainer/Resql/releases/tag/v0.5.0-alpha
 [0.4.3-alpha]: https://github.com/turnerrainer/Resql/releases/tag/v0.4.3-alpha
