@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Fix red scheduled `security` workflow**: `serde` / `serde_core` /
+  `serde_derive` 1.0.229 were yanked from crates.io, so
+  `cargo audit --deny warnings` and `cargo deny` (`yanked = "deny"`)
+  failed daily. Lockfile-only bump to 1.0.230 (no `Cargo.toml` change,
+  no release). Added `tests/lockfile_hygiene.rs`, an offline guard that
+  fails on known-yanked locked versions and serde-family version skew.
+
 ## [0.6.0-alpha] - 2026-12-03
 
 **Optional OTLP trace export.** Minor-version bump — additive
